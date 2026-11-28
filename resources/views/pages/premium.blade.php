@@ -1,536 +1,188 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CELEP - Platform Interaktif Belajar Pemrograman C++</title>
-    {{-- Menggunakan asset untuk CSS eksternal --}}
-    {{-- <link rel="stylesheet" href="{{ asset('css/style.css') }}" /> --}}
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      /* General Styles */
-      body {
-        font-family: "Poppins", sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #1a1a1a; /* Dark background */
-        color: #f0f0f0; /* Light text color */
-        line-height: 1.6;
-      }
+@extends('layouts.app')
 
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
+@section('title', 'Akses Member Premium CELEP PRO - C++ Course')
 
-      h1,
-      h2,
-      h3 {
-        color: #ffd700; /* Gold color for headings */
-      }
+@push('styles')
+{{-- Include Midtrans Snap JS --}}
+<script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('midtrans.client_key') }}"></script>
+@endpush
 
-      a {
-        color: #ffd700;
-        text-decoration: none;
-      }
+@section('content')
+<div class="relative overflow-hidden py-12 lg:py-20">
 
-      a:hover {
-        text-decoration: underline;
-      }
+    <!-- Decorative Glow -->
+    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-amber-500/10 via-yellow-500/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
 
-      /* Navbar */
-      .navbar {
-        background-color: #1a1a1a;
-        padding: 20px 0;
-        border-bottom: 1px solid #333;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-      .navbar-left {
-        display: flex;
-        align-items: center;
-      }
+        <!-- Top Heading -->
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-14">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-gradient-to-r from-amber-500/20 to-yellow-400/20 text-amber-300 border border-amber-400/40 shadow-sm shadow-amber-500/10">
+                <span>👑</span>
+                <span>Investasi Terbaik Karier Pemrograman</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                Tingkatkan Kemampuan Koding Anda ke Level <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">Profesional</span>.
+            </h1>
 
-      .navbar-left .logo {
-        height: 30px;
-        width: auto;
-        border-radius: 5px;
-      }
-
-      .hamburger {
-        display: none;
-        font-size: 2em;
-        cursor: pointer;
-        color: #f0f0f0;
-      }
-
-      .navbar-right {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-      }
-
-      .navbar-right a {
-        color: #f0f0f0;
-        font-weight: 600;
-        transition: color 0.3s ease;
-      }
-
-      .navbar-right a:hover {
-        color: #ffd700;
-        text-decoration: none;
-      }
-
-      .dropdown {
-        position: relative;
-        display: inline-block;
-      }
-
-      .dropdown-toggle {
-        background: none;
-        border: none;
-        color: #f0f0f0;
-        font-size: 1.5em;
-        cursor: pointer;
-        padding: 5px;
-      }
-
-      .dropdown-menu {
-        display: none;
-        position: absolute;
-        background-color: #2a2a2a;
-        min-width: 120px;
-        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-        z-index: 1;
-        right: 0;
-        border-radius: 5px;
-      }
-
-      .dropdown-menu a,
-      .dropdown-menu button {
-        color: #f0f0f0;
-        padding: 12px 16px;
-        text-decoration: none;
-        display: block;
-        background: none;
-        border: none;
-        width: 100%;
-        text-align: left;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-      }
-
-      .dropdown-menu a:hover,
-      .dropdown-menu button:hover {
-        background-color: #3a3a3a;
-      }
-
-      .dropdown-toggle:focus + .dropdown-menu,
-      .dropdown:hover .dropdown-menu {
-        display: block;
-      }
-
-      /* Hero Section */
-      .hero {
-        background-color: #1a1a1a;
-        padding: 80px 0;
-      }
-
-      .hero .container {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 40px;
-      }
-
-      .hero-content {
-        flex: 1;
-      }
-
-      .hero-content h1 {
-        font-size: 4em;
-        margin-bottom: 20px;
-        color: #f0f0f0;
-      }
-
-      .hero-content p {
-        font-size: 1.2em;
-        max-width: 500px;
-      }
-
-      .hero-image {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .image-box {
-        border: 3px solid #ffd700;
-        padding: 10px;
-        background-color: #333;
-      }
-
-      .image-box img {
-        max-width: 100%;
-        height: auto;
-        display: block;
-      }
-
-      /* Premium Features Section */
-      .premium-wrapper {
-        background-color: #1a1a1a;
-        padding: 80px 0;
-        text-align: center;
-        margin-top: 40px;
-      }
-
-      .premium-wrapper h2 {
-        font-size: 2.5em;
-        margin-bottom: 60px;
-        color: #ffd700;
-      }
-
-      .premium-content-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
-        margin-bottom: 40px; /* Tambah margin bawah untuk tombol */
-      }
-
-      .premium-card {
-        background-color: #2a2a2a;
-        padding: 30px;
-        border-radius: 8px;
-        text-align: left;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      }
-
-      .premium-card h3 {
-        margin-top: 0;
-        color: #f0f0f0;
-        display: flex; /* Menggunakan flexbox untuk ikon dan teks */
-        align-items: center; /* Pusatkan ikon dan teks secara vertikal */
-        gap: 10px; /* Jarak antara ikon dan teks */
-      }
-
-      .premium-card h3 .icon {
-          font-size: 1.5em; /* Ukuran ikon */
-          color: #ffd700; /* Warna ikon */
-          line-height: 1; /* Pastikan tinggi baris ikon sesuai */
-      }
-
-
-      .premium-card p {
-        margin-bottom: 20px;
-        color: #cccccc;
-      }
-
-      .button, .payment-button {
-        display: inline-block;
-        background-color: #ffd700;
-        color: #1a1a1a;
-        padding: 10px 20px;
-        border-radius: 5px;
-        font-weight: 600;
-        transition: background-color 0.3s ease;
-        border: none;
-        cursor: pointer;
-      }
-
-      .button:hover, .payment-button:hover {
-        background-color: #e6c200;
-        text-decoration: none;
-      }
-
-      /* Styling for the new pay button container */
-      .pay-button-container {
-        text-align: center;
-        padding-top: 20px; /* Memberikan jarak dari grid di atasnya */
-      }
-
-
-      /* Footer */
-      .footer {
-        background-color: #1a1a1a;
-        color: #cccccc;
-        text-align: center;
-        padding: 40px 0;
-        border-top: 1px solid #333;
-      }
-
-      .footer h3 {
-          color: #f0f0f0;
-          margin-bottom: 15px;
-      }
-
-      .footer strong {
-        color: #f0f0f0;
-        display: block;
-        margin-top: 20px;
-      }
-
-      .footer p, .footer a {
-        margin: 5px 0;
-        color: #cccccc;
-      }
-
-      .footer a {
-        color: #ffd700;
-      }
-
-
-      /* Responsive Design */
-      @media (max-width: 1024px) {
-        .hero .container {
-          flex-direction: column;
-          text-align: center;
-        }
-
-        .hero-content,
-        .hero-image {
-          flex: none;
-          width: 100%;
-        }
-
-        .hero-content h1 {
-          font-size: 3em;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .navbar-right {
-            display: none;
-            flex-direction: column;
-            width: 100%;
-            position: absolute;
-            top: 70px;
-            left: 0;
-            background-color: #1a1a1a;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            padding: 20px 0;
-            z-index: 100;
-        }
-
-        .navbar-right.show {
-            display: flex;
-        }
-
-        .navbar-right a,
-        .navbar-right .dropdown {
-            width: 100%;
-            text-align: center;
-            margin: 10px 0;
-        }
-
-        .hamburger {
-            display: block;
-        }
-
-        .dropdown-menu {
-            position: static;
-            text-align: center;
-            width: 100%;
-        }
-
-        .hero-content h1 {
-          font-size: 2.5em;
-        }
-
-        .premium-wrapper h2 {
-          font-size: 2em;
-        }
-
-        .premium-content-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-    {{-- Include Midtrans Snap JS --}}
-    <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('midtrans.client_key') }}"></script>
-</head>
-<body>
-
-    {{-- Navbar --}}
-    <div class="navbar">
-        <div class="navbar-left">
-            <a href="{{ route('welcome') }}">
-                <img src="{{ asset('img/Celep1 1.png') }}" class="logo" alt="Logo">
-            </a>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Dapatkan akses tanpa batas ke seluruh kurikulum C++ tingkat lanjut (Level 4-6), studi kasus proyek sistem kasir, dan sertifikat berstandar resmi.
+            </p>
         </div>
 
-        <div class="hamburger" onclick="toggleNavbar()">☰</div>
+        <!-- PRICING & BENEFIT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+            
+            <!-- Left Column: Benefits (7 cols) -->
+            <div class="lg:col-span-7 space-y-4">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-6">
+                    Apa Saja yang Anda Dapatkan di Paket PRO?
+                </h2>
 
-        <div class="navbar-right" id="navbarMenu">
-            @auth
-                <a href="{{ route('welcome') }}">Home</a>
-                <a href="#" id="openTentang">Tentang</a>
-                <a href="#materi-section">Materi</a>
-                <a href="#kontak-footer">Kontak</a>
-                <div class="dropdown">
-                    <button class="dropdown-toggle" aria-label="Profile Pengguna">👤</button>
-                    <div class="dropdown-menu">
-                        <a href="{{ route('profile') }}">Profile</a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit">Logout</button>
-                        </form>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Benefit 1 -->
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-2xl">📚</div>
+                        <h3 class="font-bold text-white text-sm">Modul Lanjut Level 4 - 6</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Mempelajari konsep mendalam: Pointer, Alokasi Dinamis, File Handling, dan seluruh pilar OOP C++.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-2xl">🎬</div>
+                        <h3 class="font-bold text-white text-sm">Video Penjelasan Eksklusif</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Akses video pembelajaran mendalam untuk memahami alur logika baris demi baris program.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-2xl">💻</div>
+                        <h3 class="font-bold text-white text-sm">Online Compiler Tanpa Batas</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Uji coba seluruh kode program C++ Anda langsung di peramban tanpa limitasi eksekusi.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-2xl">📜</div>
+                        <h3 class="font-bold text-white text-sm">Sertifikat Kelulusan Resmi</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Raih sertifikat kelulusan berstandar dengan nomor seri unik dan QR code yang dapat diverifikasi publik.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 5 -->
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-2xl">🏗️</div>
+                        <h3 class="font-bold text-white text-sm">Ujian Proyek Kasir Nyata</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Tantangan ujian akhir berbasis studi kasus nyata yang menguji kesiapan Anda sebagai programmer.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 6 -->
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+                        <div class="text-2xl">🔒</div>
+                        <h3 class="font-bold text-white text-sm">Tanpa Biaya Berlangganan</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Cukup sekali bayar (*one-time payment*), nikmati semua akses materi dan pembaruan selamanya.
+                        </p>
                     </div>
                 </div>
-            @endauth
+            </div>
 
-            @guest
-                <a href="{{ route('signin') }}">Login</a>
-                <a href="{{ route('signup') }}" class="signup-btn">Sign Up</a>
-            @endguest
+            <!-- Right Column: Pricing Checkout Card (5 cols) -->
+            <div class="lg:col-span-5">
+                <div class="rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-400/50 shadow-2xl shadow-amber-500/10 p-6 sm:p-8 space-y-6 relative overflow-hidden">
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-400 text-slate-950">
+                            SEKALI BAYAR SEUMUR HIDUP
+                        </span>
+                        <span class="text-xs text-emerald-400 font-bold">Hemat 50%</span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-400 line-through">Rp 199.000</p>
+                        <div class="flex items-baseline space-x-2">
+                            <span class="text-4xl sm:text-5xl font-black text-white">Rp 99.000</span>
+                            <span class="text-xs text-slate-400">/ selamanya</span>
+                        </div>
+                        <p class="text-xs text-slate-400 pt-1">Tidak ada biaya bulanan atau perpanjangan tersembunyi.</p>
+                    </div>
+
+                    <div class="border-t border-slate-800/80 pt-5 space-y-3 text-xs text-slate-300">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>Akses Instan ke Materi Level 4, 5, dan 6</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>Hak Penerbitan Sertifikat Resmi Ber-QR Code</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>Dukungan Pembayaran QRIS, Bank VA & E-Wallet</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Button -->
+                    <div class="pt-2">
+                        @auth
+                            <button id="pay-button" 
+                                    class="w-full py-4 rounded-2xl font-black text-base text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 shadow-xl shadow-amber-500/25 transition duration-300 flex items-center justify-center space-x-2 cursor-pointer">
+                                <span>Bayar Sekarang (Rp 99.000) &rarr;</span>
+                            </button>
+                        @else
+                            <a href="{{ route('signin') }}" 
+                               class="w-full py-4 rounded-2xl font-black text-base text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 shadow-xl shadow-amber-500/25 transition duration-300 flex items-center justify-center space-x-2 text-center">
+                                <span>Masuk Akun untuk Membayar &rarr;</span>
+                            </a>
+                        @endauth
+                    </div>
+
+                    <!-- Trust Badge -->
+                    <div class="pt-2 text-center space-y-2">
+                        <p class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span>Pembayaran Aman Didukung oleh <strong>Midtrans</strong></span>
+                        </p>
+                        <p class="text-[10px] text-slate-500">
+                            QRIS (GoPay, DANA, OVO, ShopeePay), Transfer Bank (BCA, BNI, BRI, Mandiri), dan Kartu Kredit.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
         </div>
+
     </div>
 
-    {{-- Hero Section --}}
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>CELEP</h1>
-                <p>
-                    Platform Interaktif Untuk Belajar Pemrograman C++ Dengan Mudah Dan
-                    Menyenangkan. Mulai Perjalanan Codingmu Sekarang Dan Kuasai Bahasa
-                    Pemrograman Yang Powerful Ini!
-                </p>
-            </div>
-            <div class="hero-image">
-                <div class="image-box">
-                    <img
-                        src="{{ asset('img/coding-illustration.png') }}"
-                        alt="Programmer working on laptop"
-                    />
-                </div>
-            </div>
-        </div>
-    </section>
+</div>
 
-    {{-- Premium Features Section --}}
-    <section class="premium-wrapper" id="materi-section">
-        <div class="container">
-            <h2>FITUR PREMIUM</h2>
-            <div class="premium-content-grid">
-                <div class="premium-card">
-                    <h3><span class="icon">📚</span> Materi Lengkap C++</h3>
-                    <p>
-                        Mendapatkan hak akses untuk membaca materi lanjutan level 4 - 6
-                    </p>
-                </div>
-                <div class="premium-card">
-                    <h3><span class="icon">🎬</span> Video Pembelajaran Tambahan</h3>
-                    <p>
-                        Mendapatkan hak akses untuk menonton video pembelajaran dari
-                        materi level 4 - 6
-                    </p>
-                </div>
-                <div class="premium-card">
-                    <h3><span class="icon">💡</span> Kuis Interaktif</h3>
-                    <p>
-                        Mendapatkan keuntungan untuk menyelesaikan kuis-kuis yang
-                        interaktif
-                    </p>
-                </div>
-                <div class="premium-card">
-                    <h3><span class="icon">💻</span> Akses Compiler Online</h3>
-                    <p>
-                        Mendapatkan hak akses untuk ngoding secara langsung melalui
-                        compiler terintegrasi
-                    </p>
-                </div>
-                <div class="premium-card">
-                    <h3><span class="icon">📜</span> Mendapatkan Sertifikat</h3>
-                    <p>Mendapatkan Sertifikat Berstandar Nasional</p>
-                </div>
-                <div class="premium-card">
-                    <h3><span class="icon">💰</span> Tidak Ada Biaya Bulanan</h3>
-                    <p>Cukup sekali bayar, dapat menikmati semua fitur</p>
-                </div>
-            </div>
-
-            {{-- Tombol "Bayar Sekarang" di bawah premium-content-grid --}}
-            @auth
-            <div class="pay-button-container">
-                <button id="pay-button" class="payment-button">Bayar Sekarang</button>
-            </div>
-            @endauth
-
-        </div>
-    </section>
-
-    {{-- Footer --}}
-    <div class="footer" id="kontak-footer">
-        <p>&copy; 2025 CELEP. All rights reserved.</p>
-        <strong>Kontak Kami</strong><br>
-        Email: <a href="mailto:support@celep.com">support@celep.com</a><br>
-        Telepon: +62 812-3456-7890
-    </div>
-
-    {{-- JavaScript --}}
-    <script>
-        function toggleNavbar() {
-            const navbar = document.getElementById('navbarMenu');
-            navbar.classList.toggle('show');
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            const openBtn = document.getElementById('openTentang');
-            const modal = document.getElementById('tentangModal'); // Pastikan ini ada
-            const closeBtn = document.getElementById('closeModal'); // Pastikan ini ada
-
-            if (openBtn && modal && closeBtn) {
-                openBtn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    modal.style.display = 'flex';
-                });
-
-                closeBtn.addEventListener('click', function () {
-                    modal.style.display = 'none';
-                });
-
-                window.addEventListener('click', function (event) {
-                    if (event.target === modal) {
-                        modal.style.display = 'none';
-                    }
-                });
-            }
-
-            // Dropdown Profile
-            const dropdownToggle = document.querySelector('.dropdown-toggle');
-            const dropdownMenu = document.querySelector('.dropdown-menu');
-
-            if (dropdownToggle && dropdownMenu) {
-                dropdownToggle.addEventListener('click', function() {
-                    dropdownMenu.classList.toggle('show-dropdown');
-                });
-
-                window.addEventListener('click', function(event) {
-                    if (!event.target.matches('.dropdown-toggle') && !event.target.closest('.dropdown')) {
-                        if (dropdownMenu.classList.contains('show-dropdown')) {
-                            dropdownMenu.classList.remove('show-dropdown');
-                        }
-                    }
-                });
-            }
-        });
-
-        // Script Midtrans
+{{-- Midtrans Snap Script Handler --}}
+@auth
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
         var payButton = document.getElementById('pay-button');
-        if (payButton) { // Pastikan tombol ada sebelum menambahkan event listener
+        if (payButton) {
             payButton.addEventListener('click', function () {
-                window.snap.pay('{{ $snapToken ?? '' }}', {
-                    onSuccess: function(result) {
+                var token = '{{ $snapToken ?? '' }}';
+                if (!token) {
+                    alert('Token pembayaran tidak valid. Silakan lengkapi profil terlebih dahulu.');
+                    window.location.href = "{{ route('profile') }}";
+                    return;
+                }
+
+                window.snap.pay(token, {
+                    onSuccess: function (result) {
                         fetch("/payment/verify", {
                             method: "POST",
                             headers: {
@@ -539,34 +191,26 @@
                             },
                             body: JSON.stringify({ order_id: result.order_id })
                         }).then(response => {
-                            if (response.ok) {
-                                window.location.href = "/payment/success";
-                            } else {
-                                // Handle server error during verification
-                                alert("Verifikasi pembayaran gagal di server. Silakan hubungi dukungan.");
-                                console.error("Verification failed:", response.status, response.statusText);
-                            }
+                            window.location.href = "{{ route('payment.success') }}?order_id=" + result.order_id;
                         }).catch(error => {
-                            // Handle network or other fetch errors
-                            alert("Terjadi kesalahan jaringan saat verifikasi pembayaran. Silakan coba lagi.");
-                            console.error("Fetch error during verification:", error);
+                            window.location.href = "{{ route('payment.success') }}?order_id=" + result.order_id;
                         });
                     },
-                    onPending: function(result) {
+                    onPending: function (result) {
                         alert("Menunggu pembayaran Anda diselesaikan...");
                         console.log(result);
                     },
-                    onError: function(result) {
-                        alert("Pembayaran gagal! Silakan coba lagi atau pilih metode lain.");
+                    onError: function (result) {
+                        alert("Pembayaran gagal atau dibatalkan. Silakan coba lagi.");
                         console.log(result);
                     },
-                    onClose: function() {
-                        alert('Anda menutup popup pembayaran!');
+                    onClose: function () {
+                        // User menutup popup
                     }
                 });
             });
         }
-    </script>
-
-</body>
-</html>
+    });
+</script>
+@endauth
+@endsection

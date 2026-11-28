@@ -13,21 +13,52 @@ class SertifikatController extends Controller
     {
         $user = Auth::user();
 
-        $nilaiTerakhir = DB::table('hasil_ujian')
+        $hasilUjian = DB::table('hasil_ujian')
             ->where('user_id', $user->id)
             ->orderByDesc('created_at')
             ->first();
 
-        if (!$nilaiTerakhir || $nilaiTerakhir->nilai < 80) {
-            return redirect()->route('profile')->with('error', 'Kamu belum memenuhi syarat untuk mendapatkan sertifikat.');
+        if (!$hasilUjian || $hasilUjian->nilai < 80) {
+            return redirect()->route('profile')
+                ->with('error', 'Kamu belum memenuhi syarat untuk mendapatkan sertifikat (nilai minimal 80).');
         }
 
-        $pdf = Pdf::loadView('sertifikat.template', [
-            'user' => $user,
-            'nilai' => $nilaiTerakhir->nilai,
-            'tanggal' => now()->translatedFormat('d F Y'),
-        ]);
+        $serial    = $hasilUjian->serial_number ?? 'CELEP-' . date('Y') . '-' . $user->id . '-XXXX';
+        $verifyUrl = url('/sertifikat/verify/' . $serial);
 
-        return $pdf->download('Sertifikat-' . $user->name . '.pdf');
+        $pdf = Pdf::loadView('sertifikat.template', [
+            'user'      => $user,
+            'nilai'     => $hasilUjian->nilai,
+            'tanggal'   => \Carbon\Carbon::parse($hasilUjian->created_at)->translatedFormat('d F Y'),
+            'serial'    => $serial,
+            'verifyUrl' => $verifyUrl,
+            'qrUrl'     => 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=' . urlencode($verifyUrl),
+        ])->setPaper('A4', 'landscape');
+
+        return $pdf->download('Sertifikat-CELEP-' . $user->name . '.pdf');
+    }
+
+    public function verify($serial)
+    {
+        $hasilUjian = DB::table('hasil_ujian')
+            ->where('serial_number', $serial)
+            ->first();
+
+        if (!$hasilUjian) {
+            return view('sertifikat.verify', [
+                'valid'  => false,
+                'serial' => $serial,
+            ]);
+        }
+
+        $user = DB::table('users')->find($hasilUjian->user_id);
+
+        return view('sertifikat.verify', [
+            'valid'   => true,
+            'serial'  => $serial,
+            'name'    => $user->name ?? '-',
+            'nilai'   => $hasilUjian->nilai,
+            'tanggal' => \Carbon\Carbon::parse($hasilUjian->created_at)->translatedFormat('d F Y'),
+        ]);
     }
 }

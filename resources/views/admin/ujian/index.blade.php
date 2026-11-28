@@ -197,10 +197,17 @@
         <h4>CELEP</h4>
     </div>
     <a href="{{ route('admin.dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a href="{{ route('questions.index') }}"><i class="fas fa-book"></i> Kelola Latihan</a>
+    <a href="{{ route('materi-cms.index') }}"><i class="fas fa-book-open"></i> Kelola Materi</a>
+    <a href="{{ route('questions.index') }}"><i class="fas fa-pen-alt"></i> Kelola Latihan</a>
     <a href="{{ route('ujian.index') }}"><i class="fas fa-clipboard-list"></i> Kelola Ujian Akhir</a>
     <a href="{{ route('users.data_pengguna') }}"><i class="fas fa-users"></i> Data Pengguna</a>
-    <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    <a href="{{ route('welcome') }}"><i class="fas fa-globe"></i> Lihat Website</a>
+    <form method="POST" action="{{ route('logout') }}" style="margin-top: 10px;">
+        @csrf
+        <button type="submit" style="background: none; border: none; color: var(--text-yellow); padding: 10px 15px; display: block; width: 100%; text-align: left;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </form>
 </div>
 
 <div class="content">

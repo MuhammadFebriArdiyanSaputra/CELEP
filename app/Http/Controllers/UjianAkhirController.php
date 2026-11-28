@@ -42,8 +42,8 @@ class UjianAkhirController extends Controller
 
     public function edit($id)
     {
-        $ujian = UjianAkhir::findOrFail($id); // pastikan pakai model yang sesuai
-        return view('ujian.edit', compact('ujian'));
+        $ujian = UjianAkhir::findOrFail($id);
+        return view('admin.ujian.edit', compact('ujian'));
     }
 
     public function update(Request $request, $id): RedirectResponse
@@ -60,12 +60,12 @@ class UjianAkhirController extends Controller
         $soal = UjianAkhir::findOrFail($id);
         $soal->update($request->all());
 
-        return redirect()->route('admin.ujian.index')->with('success', 'Soal ujian berhasil diperbarui!');
+        return redirect()->route('ujian.index')->with('success', 'Soal ujian berhasil diperbarui!');
     }
 
     public function destroy($id): RedirectResponse
     {
         UjianAkhir::findOrFail($id)->delete();
-        return redirect()->route('admin.ujian.index')->with('success', 'Soal ujian berhasil dihapus!');
+        return redirect()->route('ujian.index')->with('success', 'Soal ujian berhasil dihapus!');
     }
 }

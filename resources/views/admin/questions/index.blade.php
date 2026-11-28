@@ -218,9 +218,11 @@
         <h4>CELEP</h4>
     </div>
     <a href="{{ route('admin.dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a href="{{ route('questions.index') }}"><i class="fas fa-book"></i> Kelola Latihan</a>
+    <a href="{{ route('materi-cms.index') }}"><i class="fas fa-book-open"></i> Kelola Materi</a>
+    <a href="{{ route('questions.index') }}"><i class="fas fa-pen-alt"></i> Kelola Latihan</a>
     <a href="{{ route('ujian.index') }}"><i class="fas fa-clipboard-list"></i> Kelola Ujian Akhir</a>
-    <a href="{{ route('users.index') }}"><i class="fas fa-users"></i> Data Pengguna</a>
+    <a href="{{ route('users.data_pengguna') }}"><i class="fas fa-users"></i> Data Pengguna</a>
+    <a href="{{ route('welcome') }}"><i class="fas fa-globe"></i> Lihat Website</a>
     <form method="POST" action="{{ route('logout') }}" style="margin-top: 10px;">
         @csrf
         <button type="submit">

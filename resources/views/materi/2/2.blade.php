@@ -1,46 +1,9 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Materi C++ - Level 2</title>
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
-</head>
-<body>
+@extends('layouts.app')
 
-    <div class="navbar">
-        <div class="navbar-left">
-            <a href="{{ route('welcome') }}">
-                <img src="{{ asset('img/Celep1 1.png') }}" class="logo" alt="Logo">
-            </a>
-        </div>
+@section('title', 'Materi C++ - Level 2 - CELEP')
 
-        <div class="hamburger" onclick="toggleNavbar()">☰</div>
-
-        <div class="navbar-right" id="navbarMenu">
-            @auth
-                <a href="{{ route('welcome') }}">Home</a>
-                <a href="#kontak">Kontak</a>
-                <div class="dropdown">
-                    <button class="dropdown-toggle" aria-label="Profile Pengguna">👤</button>
-                    <div class="dropdown-menu">
-                        <a href="{{ route('profile') }}">Profile</a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit">Logout</button>
-                        </form>
-                    </div>
-                </div>
-            @endauth
-
-            @guest
-                <a href="{{ route('signin') }}">Login</a>
-                <a href="{{ route('signup') }}" class="signup-btn">Sign Up</a>
-            @endguest
-        </div>
-    </div>
-
-    <div class="container">
+@section('content')
+<div class="container">
         <header class="judul">
             <h2>Level 2 – Input dan Output (I/O)</h2>
             <p>Materi: Berinteraksi dengan Pengguna di C++</p>
@@ -183,6 +146,32 @@ int main() {
             <div class="fun-fact">
                 💡 Fun Fact: Objek `cin` dan `cout` adalah bagian dari pustaka `iostream` yang merupakan singkatan dari "Input/Output Stream". Konsep "stream" di sini berarti aliran data yang mengalir dari atau ke program.
             </div>
+
+            {{-- Code Runner Interaktif --}}
+            <h3 style="color:#ffd700; margin-top:2rem;">🚀 Coba Sendiri!</h3>
+            <p>Jalankan program berikut, lalu masukkan nama dan data lainnya sebagai input:</p>
+            @include('components.code-runner', [
+                'runnerId' => 'runner-2-2',
+                'defaultCode' => '#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nama;
+    int usia;
+
+    cout << "Masukkan nama Anda: ";
+    cin >> nama;
+
+    cout << "Masukkan usia Anda: ";
+    cin >> usia;
+
+    cout << "\nHalo, " << nama << "!" << endl;
+    cout << "Usia Anda: " << usia << " tahun" << endl;
+
+    return 0;
+}',
+            ])
         </section>
 
         <div class="tombol-aksi">
@@ -190,19 +179,4 @@ int main() {
             <a href="{{ route('materi.2.3') }}" class="btn-kuning">Materi Selanjutnya</a>
         </div>
     </div>
-
-    <footer id="kontak" class="footer">
-        <strong>Kontak Kami</strong><br>
-        Email: <a href="mailto:support@celep.com">support@celep.com</a><br>
-        Telepon: +62 812-3456-7890
-    </footer>
-
-    <script>
-        function toggleNavbar() {
-            const navbar = document.getElementById("navbarMenu");
-            navbar.classList.toggle("show");
-        }
-    </script>
-
-</body>
-</html>
+@endsection

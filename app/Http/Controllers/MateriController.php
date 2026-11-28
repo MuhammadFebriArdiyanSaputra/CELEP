@@ -5,61 +5,62 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use App\Models\MateriRead;
 use App\Models\LatihanScore;
 use App\Models\Level;
 use App\Models\Question;
 use App\Models\UjianAkhir;
+use App\Models\Materi;
 
 class MateriController extends Controller
 {
+    private array $totalPerLevel = [
+        1 => 4,
+        2 => 5,
+        3 => 3,
+        4 => 4,
+        5 => 5,
+        6 => 1,
+    ];
+
     private function isLevelCompleted($userId, $level)
     {
-        $totalPerLevel = [
-            1 => 4,
-            2 => 5,
-            3 => 3,
-            4 => 4,
-            5 => 5,
-            6 => 1,
-        ];
-
         $readCount = DB::table('materi_read')
             ->where('user_id', $userId)
             ->where('level', $level)
             ->count();
 
-        return $readCount >= ($totalPerLevel[$level] ?? 0);
+        return $readCount >= ($this->totalPerLevel[$level] ?? 0);
     }
 
     public function show($level, $index)
     {
-        $viewName = "materi.$level.$index";
-
-        if (!View::exists($viewName)) {
-            abort(404, "Materi $level.$index tidak ditemukan.");
-        }
-
         $userId = auth()->id();
 
+        // Tandai materi sudah dibaca
         DB::table('materi_read')->updateOrInsert(
             ['user_id' => $userId, 'level' => $level, 'sub_level' => $index],
             ['updated_at' => now(), 'created_at' => now()]
         );
 
-        $lastIndex = match ((int)$level) {
-            1 => 4,
-            2 => 5,
-            3 => 3,
-            4 => 4,
-            5 => 5,
-            6 => 1,
-            default => 0,
-        };
+        $lastIndex  = $this->totalPerLevel[(int)$level] ?? 0;
+        $showLatihan = ((int)$index === $lastIndex && $this->isLevelCompleted($userId, $level));
 
-        $showLatihan = false;
-        if ((int)$index === $lastIndex && $this->isLevelCompleted($userId, $level)) {
-            $showLatihan = true;
+        // 1. Coba load dari DB (CMS)
+        $materi = Materi::where('level', $level)->where('sub_bab', $index)->where('aktif', true)->first();
+
+        if ($materi) {
+            $prev = $index > 1 ? $index - 1 : null;
+            $next = $index < $lastIndex ? $index + 1 : null;
+            $isLastSub = ((int)$index === $lastIndex);
+            return view('materi.dynamic', compact('materi', 'prev', 'next', 'isLastSub'));
+        }
+
+        // 2. Fallback ke Blade view statis
+        $viewName = "materi.$level.$index";
+        if (!View::exists($viewName)) {
+            abort(404, "Materi $level.$index tidak ditemukan.");
         }
 
         return view($viewName, compact('showLatihan', 'level'));
@@ -83,12 +84,7 @@ class MateriController extends Controller
 
         $soal = Question::where('level_id', $level)->inRandomOrder()->get();
 
-        $viewName = "materi.$level.latihan";
-        if (!View::exists($viewName)) {
-            abort(404, "Halaman latihan untuk level $level tidak ditemukan.");
-        }
-
-        return view($viewName, compact('soal', 'level', 'namaLevel'));
+        return view('materi.latihan', compact('soal', 'level', 'namaLevel'));
     }
 
     public function index()
@@ -101,19 +97,10 @@ class MateriController extends Controller
             ->groupBy('level')
             ->pluck('read_count', 'level');
 
-        $totalPerLevel = [
-            1 => 4,
-            2 => 5,
-            3 => 3,
-            4 => 4,
-            5 => 5,
-            6 => 1,
-        ];
-
         $progress = [];
-        foreach ($totalPerLevel as $level => $total) {
+        foreach ($this->totalPerLevel as $level => $total) {
             $progress[$level] = [
-                'read' => $readData[$level] ?? 0,
+                'read'  => $readData[$level] ?? 0,
                 'total' => $total,
             ];
         }
@@ -124,9 +111,15 @@ class MateriController extends Controller
     public function storeQuizResult(Request $request, $level)
     {
         $userId = auth()->id();
+
+        // Level 4 ke atas membutuhkan akun Premium
+        if ((int)$level > 3 && !auth()->user()->isPremium) {
+            abort(403, 'Akses latihan soal level ini hanya untuk pengguna premium.');
+        }
+
         $jawabanUser = $request->input('jawaban', []);
         $jumlahBenar = 0;
-        $jumlahSoal = count($jawabanUser);
+        $jumlahSoal  = count($jawabanUser);
 
         foreach ($jawabanUser as $questionId => $jawaban) {
             $soal = Question::find($questionId);
@@ -138,17 +131,16 @@ class MateriController extends Controller
         $skor = $jumlahSoal > 0 ? round(($jumlahBenar / $jumlahSoal) * 100) : 0;
 
         LatihanScore::create([
-            'user_id' => $userId,
-            'level' => $level,
+            'user_id'      => $userId,
+            'level'        => $level,
             'jumlah_benar' => $jumlahBenar,
-            'jumlah_soal' => $jumlahSoal,
-            'skor' => $skor,
+            'jumlah_soal'  => $jumlahSoal,
+            'skor'         => $skor,
         ]);
 
         return redirect()->back()->with('result', "Kamu menjawab benar {$jumlahBenar} dari {$jumlahSoal} soal. Skor akhir: {$skor}%");
     }
 
-    
     private function hasPassedAllLatihan($userId): bool
     {
         $requiredLevels = [1, 2, 3, 4, 5, 6];
@@ -194,13 +186,22 @@ class MateriController extends Controller
         }
 
         $totalSoal = count($jawabanUser);
-        $nilai = $totalSoal > 0 ? round(($jumlahBenar / $totalSoal) * 100) : 0;
+        $nilai      = $totalSoal > 0 ? round(($jumlahBenar / $totalSoal) * 100) : 0;
+
+        // Generate serial number unik untuk sertifikat
+        $serial = 'CELEP-' . date('Y') . '-' . auth()->id() . '-' . strtoupper(Str::random(4));
 
         DB::table('hasil_ujian')->updateOrInsert(
             ['user_id' => auth()->id()],
-            ['nilai' => $nilai, 'created_at' => now(), 'updated_at' => now()]
+            [
+                'nilai'         => $nilai,
+                'serial_number' => $serial,
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ]
         );
 
         return redirect()->route('materi.ujianAkhir')->with('result', "Nilai Ujian Akhir Anda: $nilai");
     }
 }
+

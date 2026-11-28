@@ -1,276 +1,84 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Masuk | CELEP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+@extends('layouts.app')
 
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background-color: #0b0b0d;
-      color: white;
-      display: flex;
-      min-height: 100vh;
-      flex-direction: row;
-      overflow-x: hidden;
-    }
+@section('title', 'Masuk Akun - CELEP C++ Course')
 
-    .header {
-      position: absolute;
-      top: 20px;
-      left: 40px;
-      z-index: 10;
-    }
+@section('content')
+<div class="min-h-[calc(100vh-160px)] flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full">
+        
+        <!-- Card Container -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
-    .logo {
-      width: 40px;
-    }
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 p-0.5 mx-auto flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                        <span class="font-black text-amber-400 text-sm">C++</span>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-black text-white tracking-tight">Selamat Datang Kembali</h1>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Masuk ke akun CELEP untuk melanjutkan progres koding Anda.
+                </p>
+            </div>
 
-    .left {
-      flex: 1;
-      padding: 100px 60px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+            <!-- Form Signin -->
+            <form method="POST" action="{{ route('signin.submit') }}" class="space-y-4">
+                @csrf
 
-    .left h1 {
-      color: #FFD700;
-      font-size: 36px;
-      margin-bottom: 10px;
-    }
+                <div>
+                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
+                           placeholder="nama@email.com"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+                </div>
 
-    .left p {
-      margin-bottom: 30px;
-      max-width: 90%;
-      font-size: 16px;
-      line-height: 1.6;
-    }
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Password</label>
+                        <a href="{{ route('password.request') }}" class="text-xs text-amber-400 hover:underline font-semibold">Lupa Password?</a>
+                    </div>
+                    <input type="password" id="password" name="password" required
+                           placeholder="••••••••"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition" />
+                </div>
 
-    form {
-      width: 100%;
-      max-width: 400px;
-    }
+                <div class="pt-2">
+                    <button type="submit" 
+                            class="w-full py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 hover:from-amber-300 hover:to-yellow-300 shadow-lg shadow-amber-500/25 transition">
+                        Masuk Sekarang &rarr;
+                    </button>
+                </div>
+            </form>
 
-    .form-group {
-      margin-bottom: 20px;
-    }
+            <!-- Divider -->
+            <div class="relative flex items-center justify-center my-4">
+                <div class="border-t border-slate-800 w-full"></div>
+                <span class="bg-slate-900 px-3 text-xs text-slate-500 uppercase font-semibold">atau</span>
+            </div>
 
-    label {
-      font-size: 14px;
-      display: block;
-      margin-bottom: 6px;
-    }
+            <!-- Google OAuth -->
+            <div>
+                <a href="{{ route('login.google') }}" 
+                   class="w-full flex items-center justify-center space-x-2.5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition text-sm font-semibold">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    <span>Masuk dengan Google</span>
+                </a>
+            </div>
 
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 12px;
-      border-radius: 5px;
-      border: none;
-      font-size: 14px;
-    }
+            <!-- Footer Link -->
+            <p class="text-center text-xs text-slate-400">
+                Belum punya akun? 
+                <a href="{{ route('signup') }}" class="text-amber-400 hover:underline font-bold">Daftar Gratis</a>
+            </p>
 
-    .sign-in-btn {
-      width: 100%;
-      background-color: #FFD700;
-      padding: 12px;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 16px;
-    }
+        </div>
 
-    .form-footer {
-      margin: 10px 0 20px;
-      text-align: right;
-    }
-
-    .form-footer a {
-      color: #FFD700;
-      font-size: 14px;
-      text-decoration: none;
-    }
-
-    .social-login {
-      max-width: 400px;
-      margin-top: 30px;
-      text-align: center;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
-      color: #fff;
-      margin: 20px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px solid #fff;
-    }
-
-    .divider::before {
-      margin-right: 10px;
-    }
-
-    .divider::after {
-      margin-left: 10px;
-    }
-
-    .social-button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: white;
-      color: black;
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .social-button img {
-      width: 20px;
-      margin-right: 10px;
-    }
-
-    .signup-text {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 14px;
-    }
-
-    .signup-text a {
-      color: #0099FF;
-      text-decoration: none;
-    }
-
-    .right {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .image-container {
-      position: relative;
-      width: 80%;
-    }
-
-    .image-container img {
-      width: 100%;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .top-left,
-    .bottom-right {
-      position: absolute;
-      width: 60px;
-      height: 60px;
-      z-index: 5;
-    }
-
-    .top-left {
-      top: -8px;
-      left: -8px;
-      border-top: 8px solid #FFE500;
-      border-left: 8px solid #FFE500;
-    }
-
-    .bottom-right {
-      bottom: -8px;
-      right: -8px;
-      border-bottom: 8px solid #FFE500;
-      border-right: 8px solid #FFE500;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-        align-items: center;
-        padding: 20px;
-      }
-
-      .right {
-        display: none;
-      }
-
-      .left {
-        padding: 60px 20px;
-        text-align: center;
-      }
-
-      .form-footer {
-        text-align: center;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="header">
-    <img src="{{ asset('img/Celep1 1.png') }}" class="logo" alt="Logo">
-  </header>
-
-  <div class="left">
-    <h1>Welcome Back</h1>
-    <p>Hari ini adalah hari yang baru. Ini adalah harimu. Anda yang membentuknya. Masuk untuk mulai mengelola proyek Anda.</p>
-    
-     @if ($errors->any())
-      <div style="color: red; margin-bottom: 20px; margin-top: -20px;">
-              @foreach ($errors->all() as $error)
-                  {{ $error }}<br>
-              @endforeach
-      </div>
-    @endif
-    <form method="POST" action="{{ route('signin.submit') }}">
-      @csrf
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="example@email.com" required autofocus>
-      </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="at least 8 characters" required>
-      </div>
-      <div class="form-footer">
-        <a href="{{ route('password.request') }}">Forgot Password?</a>
-      </div>
-      <button type="submit" class="sign-in-btn">Sign in</button>
-    </form>
-
-    <div class="social-login">
-      <div class="divider"><span>OR</span></div>
-      <a class="social-button" href="{{ route('login.google') }}">
-        <img src="{{ asset('img/Google.png') }}"> Sign in with Google
-      </a>
-      <a class="social-button" href="{{ route('login.facebook') }}">
-        <img src="{{ asset('img/Facebook.png') }}"> Sign in with Facebook
-      </a>
     </div>
-
-    <p class="signup-text">Don't you have an account? <a href="{{ url('/signup') }}">Sign up</a></p>
-  </div>
-
-  <div class="right">
-    <div class="image-container">
-      <img src="{{ asset('img/puzzle1 .png') }}" alt="Puzzle">
-      <div class="top-left"></div>
-      <div class="bottom-right"></div>
-    </div>
-  </div>
-</body>
-</html>
+</div>
+@endsection

@@ -1,128 +1,89 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Materi C++ - Level 6</title>
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
-</head>
-<body>
+@extends('layouts.app')
 
-    <!-- NAVBAR -->
-    <div class="navbar">
-        <div class="navbar-left">
-            <a href="{{ route('welcome') }}">
-                <img src="{{ asset('img/Celep1 1.png') }}" class="logo" alt="Logo">
-            </a>
-        </div>
-        <div class="hamburger" onclick="toggleNavbar()">☰</div>
-        <div class="navbar-right" id="navbarMenu">
-            @auth
-                <a href="{{ route('welcome') }}">Home</a>
-                <a href="#kontak">Kontak</a>
-                <div class="dropdown">
-                    <button class="dropdown-toggle" aria-label="Profile Pengguna">👤</button>
-                    <div class="dropdown-menu">
-                        <a href="{{ route('profile') }}">Profile</a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit">Logout</button>
-                        </form>
-                    </div>
-                </div>
-            @endauth
-            @guest
-                <a href="{{ route('signin') }}">Login</a>
-                <a href="{{ route('signup') }}" class="signup-btn">Sign Up</a>
-            @endguest
-        </div>
+@section('title', 'Level 6 – Contoh Project: Sistem Kasir - CELEP')
+
+@section('content')
+<div class="container">
+    <header class="judul">
+        <h2>Level 6 – Contoh Project: Sistem Kasir Berbasis C++</h2>
+    </header>
+
+    <section class="box-tujuan">
+        <h4>🎯 Tujuan Pembelajaran</h4>
+        <ul>
+            <li>Memahami penggunaan struktur data dan fungsi dalam C++.</li>
+            <li>Mempraktikkan file handling untuk mencetak struk ke file teks.</li>
+            <li>Membuat menu interaktif berbasis teks (CLI).</li>
+            <li>Mensimulasikan proses transaksi dalam sistem kasir sederhana.</li>
+        </ul>
+    </section>
+
+    <div class="video">
+        <iframe width="100%" height="400" src="https://www.youtube.com/embed/MTqzK2tWVk0" title="Contoh Sistem Kasir Sederhana C++" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius: 8px;"></iframe>
     </div>
 
-    <!-- KONTEN UTAMA -->
-    <div class="container">
-        <header class="judul">
-            <h2>Level 6 – Contoh Project: Sistem Kasir Berbasis C++</h2>
-        </header>
+    <section>
+        <h3>A. Deskripsi Singkat Project</h3>
+        <p>Project ini merupakan simulasi sistem kasir berbasis terminal menggunakan C++. Program ini memungkinkan pengguna untuk:</p>
+        <ul style="margin-left: 20px; margin-bottom: 20px;">
+            <li>Melihat katalog daftar produk makanan / barang</li>
+            <li>Memilih dan menambahkan produk ke keranjang belanja</li>
+            <li>Menghitung subtotal, diskon, dan total pembayaran</li>
+            <li>Mencetak struk transaksi ke dalam file teks (File Handling)</li>
+        </ul>
 
-        <section class="box-tujuan">
-            <h4>🎯 Tujuan Pembelajaran</h4>
-            <ul>
-                <li>Memahami penggunaan struktur data dan fungsi dalam C++.</li>
-                <li>Mempraktikkan file handling untuk mencetak struk ke file.</li>
-                <li>Membuat menu interaktif berbasis teks (CLI).</li>
-                <li>Mensimulasikan proses transaksi dalam sistem kasir sederhana.</li>
-            </ul>
-        </section>
+        <h3>B. Struktur Data & Potongan Kode Penting</h3>
+        <div class="code-block">
+<span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;vector&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;fstream&gt;</span>
+<span class="keyword">using namespace</span> std;
 
-        <div class="video">
-            <iframe width="100%" height="315" src="https://www.youtube.com/embed/MTqzK2tWVk0" title="Contoh Sistem Kasir Sederhana C++" frameborder="0" allowfullscreen></iframe>
-        </div>
-
-        <section>
-            <h3>A. Deskripsi Singkat Project</h3>
-            <p>Project ini merupakan simulasi sistem kasir berbasis terminal menggunakan C++. Program ini memungkinkan pengguna untuk:</p>
-            <ul>
-                <li>Melihat daftar produk</li>
-                <li>Menambahkan produk ke keranjang</li>
-                <li>Menghitung total belanja</li>
-                <li>Mencetak struk ke file teks</li>
-            </ul>
-
-            <h3>B. Potongan Kode Penting</h3>
-            <pre><code>
-struct Produk {
+<span class="comment">// Struktur Data Produk</span>
+<span class="keyword">struct</span> Produk {
     string nama;
-    double harga;
+    <span class="keyword">double</span> harga;
 };
 
-struct ItemKeranjang {
+<span class="comment">// Struktur Item Keranjang Belanja</span>
+<span class="keyword">struct</span> ItemKeranjang {
     Produk produk;
-    int jumlah;
+    <span class="keyword">int</span> jumlah;
 };
 
-// Tambahkan produk ke keranjang
-void tambahKeranjang() {
-    int pilihan, jumlah;
-    tampilkanProduk();
-    cout << "Pilih nomor produk: ";
-    cin >> pilihan;
-    cout << "Jumlah: ";
-    cin >> jumlah;
-    keranjang.push_back({daftarProduk[pilihan - 1], jumlah});
+<span class="comment">// Fungsi Menambahkan produk ke keranjang</span>
+<span class="keyword">void</span> tambahKeranjang(vector&lt;Produk&gt;&amp; katalog, vector&lt;ItemKeranjang&gt;&amp; keranjang) {
+    <span class="keyword">int</span> pilihan, jumlah;
+    cout &lt;&lt; <span class="string">"Pilih ID Produk: "</span>;
+    cin &gt;&gt; pilihan;
+    cout &lt;&lt; <span class="string">"Jumlah Beli: "</span>;
+    cin &gt;&gt; jumlah;
+    
+    keranjang.push_back({katalog[pilihan - 1], jumlah});
+    cout &lt;&lt; <span class="string">"Produk berhasil ditambahkan ke keranjang!\n"</span>;
 }
-            </code></pre>
-
-            <h3>C. Ide Pengembangan</h3>
-            <ul>
-                <li>Menambahkan fitur login kasir</li>
-                <li>Membuat stok produk dinamis dari file</li>
-                <li>Menambahkan diskon/pajak</li>
-            </ul>
-
-            <div class="fun-fact">
-                💡 Fun Fact: Sistem kasir adalah contoh nyata dari penggunaan array/vector, struct, input/output, dan pengelolaan file yang umum dalam C++!
-            </div>
-        </section>
-
-        <div class="tombol-aksi">
-            <a href="{{ route('welcome') }}" class="btn-kuning">Kembali</a>
-            <a href="{{ route('materi.6.latihan') }}" class="btn-kuning">Mulai Latihan</a>
         </div>
+
+        <h3 style="margin-top: 25px;">C. Ide & Tantangan Pengembangan</h3>
+        <ul style="margin-left: 20px; margin-bottom: 20px;">
+            <li>Menambahkan fitur otentikasi login multi-kasir dengan file kredensial.</li>
+            <li>Menyimpan dan memperbarui inventaris stok produk secara otomatis ke file CSV/TXT.</li>
+            <li>Menambahkan fitur kalkulasi pajak PPN 11% dan kode promo diskon.</li>
+        </ul>
+
+        <div class="fun-fact">
+            💡 <strong>Fun Fact:</strong> Sistem kasir CLI adalah studi kasus komprehensif yang menguji pemahaman seluruh materi dari Level 1 (Dasar & I/O), Level 2 (Percabangan & Perulangan), Level 3 (Array & Fungsi), Level 4 (Struct & File Handling), hingga Level 5 (Object-Oriented Programming)!
+        </div>
+    </section>
+
+    <div class="tombol-aksi">
+        <a href="{{ route('welcome') }}" class="btn-kuning">← Kembali ke Beranda</a>
+        @if ($showLatihan ?? true)
+            <a href="{{ route('materi.6.latihan') }}" class="btn-kuning">Mulai Latihan Level 6 →</a>
+        @endif
+        <a href="{{ route('materi.ujianAkhir') }}" class="btn-kuning" style="background-color: #00ff7f; color: #000;">
+            🎓 Ikuti Ujian Akhir
+        </a>
     </div>
-
-    <!-- FOOTER -->
-    <footer id="kontak" class="footer">
-        <strong>Kontak Kami</strong><br>
-        Email: <a href="mailto:support@celep.com">support@celep.com</a><br>
-        Telepon: +62 812-3456-7890
-    </footer>
-
-    <script>
-        function toggleNavbar() {
-            const navbar = document.getElementById("navbarMenu");
-            navbar.classList.toggle("show");
-        }
-    </script>
-
-</body>
-</html>
+</div>
+@endsection

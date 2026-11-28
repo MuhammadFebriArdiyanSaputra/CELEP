@@ -133,13 +133,16 @@
     <div class="sidebar">
         <div class="d-flex align-items-center mb-4">
             <img src="{{ asset('img/celep1 1.png') }}" alt="Logo CELEP" style="width: 24px; height: 24px;">
-            <h4 class="m-0">CELEP</h4>
+            <h4 class="m-0 ml-2">CELEP</h4>
         </div>
         <a href="{{ route('admin.dashboard') }}"
             ><i class="fas fa-tachometer-alt"></i> Dashboard</a
         >
+        <a href="{{ route('materi-cms.index') }}"
+            ><i class="fas fa-book-open"></i> Kelola Materi</a
+        >
         <a href="{{ route('questions.index') }}"
-            ><i class="fas fa-book"></i> Kelola Latihan</a
+            ><i class="fas fa-pen-alt"></i> Kelola Latihan</a
         >
         <a href="{{ route('ujian.index') }}"
             ><i class="fas fa-clipboard-list"></i> Kelola Ujian Akhir</a
@@ -147,28 +150,61 @@
         <a href="{{ route('users.data_pengguna') }}"
             ><i class="fas fa-users"></i> Data Pengguna</a
         >
+        <a href="{{ route('welcome') }}"
+            ><i class="fas fa-globe"></i> Lihat Website</a
+        >
+        <form action="{{ route('logout') }}" method="POST" class="mt-4">
+            @csrf
+            <button type="submit" style="background: none; border: none; color: var(--text-yellow); padding: 10px 15px; display: block; width: 100%; text-align: left; cursor: pointer;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </form>
     </div>
 
     <div class="content">
-        <h3>Data Pengguna</h3>
-        <table class="table table-bordered">
-            <thead>
-                <tr>
-                    <th>Nama</th>
-                    <th>Email</th>
-                    <th>Tanggal Daftar</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($users as $user)
-                <tr>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>{{ $user->created_at->format('Y-m-d') }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+        <h3>Data Pengguna Terdaftar</h3>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th style="width: 60px;">ID</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>No. Telepon</th>
+                        <th>Role</th>
+                        <th>Status Member</th>
+                        <th>Terdaftar Pada</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($users as $user)
+                    <tr>
+                        <td>{{ $user->id }}</td>
+                        <td>{{ $user->first_name ? $user->first_name . ' ' . $user->last_name : $user->name }}</td>
+                        <td>{{ $user->email }}</td>
+                        <td>{{ $user->mobile_phone ?? '-' }}</td>
+                        <td>
+                            <span class="badge {{ $user->role === 'admin' ? 'badge-danger' : 'badge-secondary' }}">
+                                {{ strtoupper($user->role ?? 'USER') }}
+                            </span>
+                        </td>
+                        <td>
+                            @if($user->isPremium)
+                                <span class="badge badge-warning text-dark font-weight-bold">⭐ PREMIUM</span>
+                            @else
+                                <span class="badge badge-dark text-white border border-secondary">GRATIS</span>
+                            @endif
+                        </td>
+                        <td>{{ $user->created_at ? $user->created_at->format('d M Y H:i') : '-' }}</td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Belum ada data pengguna.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

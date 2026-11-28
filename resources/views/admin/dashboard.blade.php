@@ -142,9 +142,11 @@
         <h4>CELEP</h4>
     </div>
     <a href="{{ route('admin.dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a href="{{ route('questions.index') }}"><i class="fas fa-book"></i> Kelola Latihan</a>
+    <a href="{{ route('materi-cms.index') }}"><i class="fas fa-book-open"></i> Kelola Materi</a>
+    <a href="{{ route('questions.index') }}"><i class="fas fa-pen-alt"></i> Kelola Latihan</a>
     <a href="{{ route('ujian.index') }}"><i class="fas fa-clipboard-list"></i> Kelola Ujian Akhir</a>
     <a href="{{ route('users.data_pengguna') }}"><i class="fas fa-users"></i> Data Pengguna</a>
+    <a href="{{ route('welcome') }}"><i class="fas fa-globe"></i> Lihat Website</a>
     <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: inline;">
     @csrf
         <button type="submit" style="background: none; border: none; color: var(--text-yellow); padding: 10px 15px; display: block; width: 100%; text-align: left;">
@@ -161,16 +163,24 @@
 
     <div class="card-container">
         <div class="card-box">
-            <h5><i class="fas fa-users"></i> Jumlah Pengguna</h5>
-            <p>{{ $jumlahPengguna }}</p>
+            <h5><i class="fas fa-users"></i> Total Pengguna</h5>
+            <p style="font-size: 1.8rem; font-weight: bold; margin: 0;">{{ $jumlahPengguna }}</p>
+        </div>
+        <div class="card-box" style="background-color: #1e3a1e;">
+            <h5><i class="fas fa-crown"></i> Pengguna Premium</h5>
+            <p style="font-size: 1.8rem; font-weight: bold; margin: 0;">{{ $jumlahPremium }}</p>
         </div>
         <div class="card-box">
-            <h5><i class="fas fa-pen"></i> Jumlah Soal Latihan</h5>
-            <p>{{ $jumlahLatihan }}</p>
+            <h5><i class="fas fa-book"></i> Materi C++</h5>
+            <p style="font-size: 1.8rem; font-weight: bold; margin: 0;">{{ $jumlahMateri }}</p>
         </div>
         <div class="card-box">
-            <h5><i class="fas fa-book"></i> Jumlah Soal Ujian Akhir</h5>
-            <p>{{ $jumlahUjian }}</p>
+            <h5><i class="fas fa-pen"></i> Soal Latihan</h5>
+            <p style="font-size: 1.8rem; font-weight: bold; margin: 0;">{{ $jumlahLatihan }}</p>
+        </div>
+        <div class="card-box">
+            <h5><i class="fas fa-clipboard-check"></i> Soal Ujian Akhir</h5>
+            <p style="font-size: 1.8rem; font-weight: bold; margin: 0;">{{ $jumlahUjian }}</p>
         </div>
     </div>
 </div>

@@ -21,6 +21,6 @@ class Question extends Model
 
     public function level()
     {
-        return $this->belongsTo(Level::class, 'materi');
+        return $this->belongsTo(Level::class, 'level_id');
     }
 }

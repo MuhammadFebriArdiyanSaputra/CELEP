@@ -12,7 +12,8 @@ class HasilUjian extends Model
     
     protected $fillable = [
         'user_id',
-        'nilai'
+        'nilai',
+        'serial_number',
     ];
 
     public function user()
